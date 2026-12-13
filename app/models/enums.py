@@ -229,6 +229,10 @@ class PurchaseMode(str, Enum):
     """Modalidad de compra definida por el vendedor o solicitada por el comprador."""
     LOT = "lot"          # Venta por lote / volumen (con mínimo y máximo definidos)
     UNIT = "unit"        # Venta por unidad / cantidad mínima definida
+    SMALL_SPACE = "small_space" # Espacio pequeño / puesto
+    LARGE_SPACE = "large_space" # Espacio grande / bodega o local
+    TRUCK = "truck"             # Carga por camión
+    SHIP = "ship"               # Carga por barco / contenedor
 
 
 class NegotiationStatus(str, Enum):
