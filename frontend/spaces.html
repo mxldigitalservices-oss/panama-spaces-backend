@@ -117,29 +117,43 @@
       </section>
     </div>
 
-    <!-- BLOQUE 3: ÓRDENES, TRACKING Y ESCROW -->
+    <!-- BLOQUE 3: ÓRDENES, DEPÓSITO 1688, TRACKING Y ESCROW -->
     <section class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
         <div>
-          <h2 class="text-base font-semibold">3. Órdenes, Tracking y Liberación Escrow</h2>
-          <p class="text-xs text-slate-500">Actualiza código de seguimiento y transiciona escrow (`funds_held` -> `in_transit` -> `delivered` -> `funds_released`)</p>
+          <h2 class="text-base font-semibold">3. Control de Depósito, Reporte de Salida, Tracking y Escrow</h2>
+          <p class="text-xs text-slate-500">Verifica ingreso a bodega, emite reporte de salida verificada, notifica llegada a destino y libera escrow</p>
         </div>
         <button id="orders-refresh-btn" class="rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-medium hover:bg-slate-50">Cargar órdenes</button>
       </div>
-      <div class="grid grid-cols-1 gap-2 sm:grid-cols-5 mb-3 text-xs">
+      <div class="grid grid-cols-1 gap-2 sm:grid-cols-4 mb-2 text-xs">
         <input id="ord_id" placeholder="Order ID (24 hex)" class="rounded-lg border border-slate-300 px-3 py-2" />
-        <input id="ord_carrier" placeholder="Transportista (ej. Copa Cargo / Maersk)" class="rounded-lg border border-slate-300 px-3 py-2" />
+        <select id="ord_stage" class="rounded-lg border border-amber-300 bg-amber-50 px-2.5 py-2 font-medium text-slate-900">
+          <option value="received_at_warehouse">1. Recibido en depósito</option>
+          <option value="qc_verified">2. Control calidad y conteo OK</option>
+          <option value="dispatched_from_warehouse">3. Reporte de salida verificado (Notificar)</option>
+          <option value="in_transit">4. En tránsito hacia destino</option>
+          <option value="arriving_soon">5. Producto llegando a destino (Notificar)</option>
+          <option value="delivered">6. Entregado y confirmado</option>
+        </select>
+        <input id="ord_hub" value="Depósito Zona Libre Colón · Nave 4" placeholder="Depósito / Hub origen" class="rounded-lg border border-slate-300 px-3 py-2" />
+        <input id="ord_verifier" placeholder="Verificado por (ej. Supervisor Bodega)" class="rounded-lg border border-slate-300 px-3 py-2" />
+      </div>
+      <div class="grid grid-cols-1 gap-2 sm:grid-cols-5 mb-3 text-xs">
+        <input id="ord_carrier" placeholder="Transportista (ej. Maersk / Transporte PA)" class="rounded-lg border border-slate-300 px-3 py-2" />
         <input id="ord_tracking" placeholder="Tracking Code (ej. PA-ZL-9081)" class="rounded-lg border border-slate-300 px-3 py-2" />
+        <input id="ord_note" placeholder="Nota de despacho / placa / contenedor" class="rounded-lg border border-slate-300 px-3 py-2" />
         <select id="ord_escrow" class="rounded-lg border border-slate-300 px-2.5 py-2">
+          <option value="">Escrow: automático según hito</option>
           <option value="funds_held">funds_held (Retener fondos)</option>
           <option value="in_transit">in_transit (En tránsito)</option>
           <option value="delivered">delivered (Entregado)</option>
           <option value="funds_released">funds_released (Liberar fondos)</option>
         </select>
-        <button type="button" id="ord-update-btn" class="rounded-lg bg-emerald-600 px-3 py-2 font-medium text-white hover:bg-emerald-700">Aplicar a orden</button>
+        <button type="button" id="ord-update-btn" class="rounded-lg bg-emerald-600 px-3 py-2 font-medium text-white hover:bg-emerald-700">Verificar y Notificar</button>
       </div>
       <div id="orders-list" class="space-y-2 text-xs mb-2"></div>
-      <pre id="ord-status" class="max-h-40 overflow-auto rounded-lg bg-slate-100 p-2.5 text-xs text-slate-700 whitespace-pre-wrap"></pre>
+      <pre id="ord-status" class="max-h-48 overflow-auto rounded-lg bg-slate-100 p-2.5 text-xs text-slate-700 whitespace-pre-wrap"></pre>
     </section>
 
     <!-- BLOQUE 4: VERIFICACIÓN KYC (CÉDULA / PASAPORTE + FACIAL PANAMÁ) -->
@@ -338,18 +352,23 @@
     document.getElementById("ord-update-btn").addEventListener("click", async () => {
       const orderId = document.getElementById("ord_id").value.trim();
       if (!orderId) return;
+      const escrowVal = document.getElementById("ord_escrow").value;
       const res = await fetch(`${API}/orders/${orderId}/shipment`, {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
+          warehouse_stage: document.getElementById("ord_stage").value || null,
+          warehouse_hub: document.getElementById("ord_hub").value.trim() || null,
+          verified_by: document.getElementById("ord_verifier").value.trim() || null,
+          event_note: document.getElementById("ord_note").value.trim() || null,
           carrier_name: document.getElementById("ord_carrier").value.trim() || null,
           tracking_code: document.getElementById("ord_tracking").value.trim() || null,
           destination_hub: "Zona Libre Colón / Panamá Pacífico",
-          escrow_status: document.getElementById("ord_escrow").value
+          escrow_status: escrowVal || null
         })
       });
       const out = await res.json();
-      document.getElementById("ord-status").textContent = `Orden/Escrow (${res.status}): ${JSON.stringify(out, null, 2)}`;
+      document.getElementById("ord-status").textContent = `Tracking & Escrow (${res.status}): ${JSON.stringify(out, null, 2)}`;
     });
 
     document.getElementById("orders-refresh-btn").addEventListener("click", async () => {
@@ -362,7 +381,10 @@
       }
       box.innerHTML = out.map(o => `
         <div class="rounded-lg border border-slate-200 p-2.5 flex flex-wrap items-center justify-between gap-2">
-          <span><strong>${o._id}</strong> · ${o.purchase_mode} · $${o.total_amount} · Escrow: <strong>${o.escrow_status}</strong> · Tracking: ${o.shipment?.tracking_code || "pendiente"}</span>
+          <div>
+            <div><strong>${o._id}</strong> · ${o.purchase_mode} · $${o.total_amount} · Hito: <strong class="text-amber-700">${o.shipment?.warehouse_stage || "awaiting_warehouse"}</strong> · Escrow: <strong>${o.escrow_status}</strong> · Tracking: ${o.shipment?.tracking_code || "pendiente"}</div>
+            <div class="text-slate-500 mt-0.5">${(o.shipment?.tracking_events || []).map(ev => `[${ev.label} · ${ev.verified_by || "Depósito"}]`).join(" -> ") || "Sin movimientos en depósito todavía"}</div>
+          </div>
           <button onclick="document.getElementById('ord_id').value='${o._id}'" class="rounded border border-slate-300 px-2 py-1 hover:bg-slate-50">Seleccionar</button>
         </div>
       `).join("") || '<p class="text-slate-500">Sin órdenes.</p>';

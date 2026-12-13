@@ -124,14 +124,41 @@ class IdentityVerificationRecord(TenantDocument):
         ]
 
 
+class WarehouseStage(str, Enum):
+    AWAITING_WAREHOUSE = "awaiting_warehouse"
+    RECEIVED_AT_WAREHOUSE = "received_at_warehouse"
+    QC_VERIFIED = "qc_verified"
+    DISPATCHED_FROM_WAREHOUSE = "dispatched_from_warehouse"
+    IN_TRANSIT = "in_transit"
+    ARRIVING_SOON = "arriving_soon"
+    DELIVERED = "delivered"
+
+
+class TrackingEvent(BaseModel):
+    """Evento auditable de deposito y ruta estilo 1688 B2B."""
+    stage: WarehouseStage
+    label: str
+    location_hub: Optional[str] = None
+    verified_by: Optional[str] = None
+    note: Optional[str] = None
+    buyer_notified: bool = True
+    timestamp: datetime = Field(default_factory=datetime.utcnow)
+
+
 class ShipmentTrackingInfo(BaseModel):
     """Seguimiento del envío (directo, casillero o carga)."""
     shipping_method: str = "forwarder"  # "direct" | "forwarder" | "cargo"
     carrier_name: Optional[str] = None
     tracking_code: Optional[str] = None
     destination_hub: Optional[str] = None
+    warehouse_stage: WarehouseStage = WarehouseStage.AWAITING_WAREHOUSE
+    warehouse_hub: Optional[str] = None
+    verified_exit_by: Optional[str] = None
+    verified_exit_at: Optional[datetime] = None
+    arriving_notified_at: Optional[datetime] = None
     shipped_at: Optional[datetime] = None
     delivered_at: Optional[datetime] = None
+    tracking_events: List[TrackingEvent] = Field(default_factory=list)
 
 
 class MarketplaceOrder(TenantDocument):

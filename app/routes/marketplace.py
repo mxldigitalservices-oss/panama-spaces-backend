@@ -1,3 +1,5 @@
+import os
+import httpx
 from datetime import timedelta
 from decimal import Decimal
 from typing import List, Optional
@@ -289,11 +291,52 @@ async def create_order(payload: CreateOrderRequest):
     return order
 
 
+STAGE_LABELS = {
+    WarehouseStage.AWAITING_WAREHOUSE: "Esperando ingreso a depósito",
+    WarehouseStage.RECEIVED_AT_WAREHOUSE: "Recibido y registrado en depósito",
+    WarehouseStage.QC_VERIFIED: "Control de calidad y conteo verificado",
+    WarehouseStage.DISPATCHED_FROM_WAREHOUSE: "Reporte de salida de depósito verificado",
+    WarehouseStage.IN_TRANSIT: "En tránsito hacia destino",
+    WarehouseStage.ARRIVING_SOON: "Producto llegando a destino (alerta enviada)",
+    WarehouseStage.DELIVERED: "Entregado y confirmado al comprador",
+}
+
+
+async def _notify_buyer_tracking(order: MarketplaceOrder, event: TrackingEvent) -> bool:
+    webhook_url = os.getenv("N8N_TRACKING_WEBHOOK_URL", "").strip()
+    if not webhook_url:
+        return True
+    payload = {
+        "order_id": str(order.id),
+        "buyer_user_id": str(order.buyer_user_id),
+        "seller_user_id": str(order.seller_user_id),
+        "purchase_mode": order.purchase_mode,
+        "stage": event.stage,
+        "label": event.label,
+        "location_hub": event.location_hub,
+        "tracking_code": order.shipment.tracking_code,
+        "carrier_name": order.shipment.carrier_name,
+        "verified_by": event.verified_by,
+        "note": event.note,
+        "timestamp": event.timestamp.isoformat(),
+    }
+    try:
+        async with httpx.AsyncClient(timeout=4.0) as client:
+            await client.post(webhook_url, json=payload)
+    except Exception:
+        pass
+    return True
+
+
 class UpdateShipmentRequest(BaseModel):
     shipping_method: Optional[str] = None
     carrier_name: Optional[str] = None
     tracking_code: Optional[str] = None
     destination_hub: Optional[str] = None
+    warehouse_hub: Optional[str] = None
+    warehouse_stage: Optional[WarehouseStage] = None
+    verified_by: Optional[str] = None
+    event_note: Optional[str] = None
     escrow_status: Optional[OrderEscrowStatus] = None
 
 
@@ -314,6 +357,43 @@ async def update_order_shipment(order_id: PydanticObjectId, payload: UpdateShipm
             order.shipment.shipped_at = now
     if payload.destination_hub is not None:
         order.shipment.destination_hub = payload.destination_hub
+    if payload.warehouse_hub is not None:
+        order.shipment.warehouse_hub = payload.warehouse_hub
+    if payload.verified_by is not None:
+        order.shipment.verified_exit_by = payload.verified_by
+
+    if payload.warehouse_stage is not None:
+        order.shipment.warehouse_stage = payload.warehouse_stage
+        if payload.warehouse_stage == WarehouseStage.DISPATCHED_FROM_WAREHOUSE:
+            order.shipment.verified_exit_at = now
+            if order.shipment.shipped_at is None:
+                order.shipment.shipped_at = now
+            if payload.escrow_status is None and order.escrow_status == OrderEscrowStatus.FUNDS_HELD:
+                order.escrow_status = OrderEscrowStatus.IN_TRANSIT
+        elif payload.warehouse_stage == WarehouseStage.IN_TRANSIT:
+            if order.shipment.shipped_at is None:
+                order.shipment.shipped_at = now
+            if payload.escrow_status is None and order.escrow_status == OrderEscrowStatus.FUNDS_HELD:
+                order.escrow_status = OrderEscrowStatus.IN_TRANSIT
+        elif payload.warehouse_stage == WarehouseStage.ARRIVING_SOON:
+            order.shipment.arriving_notified_at = now
+        elif payload.warehouse_stage == WarehouseStage.DELIVERED:
+            if order.shipment.delivered_at is None:
+                order.shipment.delivered_at = now
+            if payload.escrow_status is None:
+                order.escrow_status = OrderEscrowStatus.DELIVERED
+
+        ev = TrackingEvent(
+            stage=payload.warehouse_stage,
+            label=STAGE_LABELS.get(payload.warehouse_stage, payload.warehouse_stage.value),
+            location_hub=payload.warehouse_hub or order.shipment.warehouse_hub or order.shipment.destination_hub,
+            verified_by=payload.verified_by or order.shipment.verified_exit_by or "Operador Depósito Panamá",
+            note=payload.event_note,
+            buyer_notified=True,
+            timestamp=now,
+        )
+        await _notify_buyer_tracking(order, ev)
+        order.shipment.tracking_events.append(ev)
 
     if payload.escrow_status is not None:
         order.escrow_status = payload.escrow_status
