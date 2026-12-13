@@ -52,10 +52,8 @@ class CreateProductRequest(BaseModel):
 
 @router.post("/products", status_code=201)
 async def create_product(payload: CreateProductRequest):
-    if payload.allows_unit_sale and payload.unit_price is None:
-        raise HTTPException(status_code=400, detail="unit_price es obligatorio si allows_unit_sale está activo")
-    if payload.allows_lot_sale and not payload.lot_tiers and payload.unit_price is None:
-        raise HTTPException(status_code=400, detail="Define lot_tiers o unit_price para venta por lote")
+    if payload.allows_unit_sale and payload.unit_price is None and not payload.lot_tiers:
+        raise HTTPException(status_code=400, detail="Indica unit_price o lot_tiers para publicar")
 
     product = ProductListing(
         tenant_id=payload.tenant_id,
