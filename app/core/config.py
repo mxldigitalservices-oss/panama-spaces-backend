@@ -31,7 +31,7 @@ class Settings:
     """Configuración leída de variables de entorno (Railway)."""
 
     def __init__(self) -> None:
-        self.APP_NAME = os.getenv("APP_NAME", "SaaS Inmobiliario API")
+        self.APP_NAME = os.getenv("APP_NAME", "Panama Spaces API")
         self.ENVIRONMENT = os.getenv("ENVIRONMENT", "development").lower()
         # En producción define JWT_SECRET; si no, se genera uno efímero.
         self.JWT_SECRET = os.getenv("JWT_SECRET") or secrets.token_urlsafe(48)
