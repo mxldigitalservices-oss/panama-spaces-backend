@@ -37,7 +37,7 @@ FRONTEND_PAGES = (
     "index",
     "dashboard",
     "properties",
-    "units",
+    "units", "spaces",
     "invoices",
     "settings",
     "admin",
