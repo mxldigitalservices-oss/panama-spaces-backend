@@ -3,209 +3,156 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Panama Spaces · Marketplace B2B Mayorista &amp; Logística</title>
+  <title>Panama Spaces · Marketplace B2B Mayorista y Logística</title>
   <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col">
-
-  <!-- Barra superior -->
-  <header class="bg-slate-950 text-white sticky top-0 z-30 shadow-md">
-    <div class="max-w-7xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-3">
-        <div class="w-9 h-9 rounded-lg bg-amber-500 text-slate-950 font-black flex items-center justify-center text-sm">
-          PS
-        </div>
+<body class="bg-slate-50 text-slate-900 min-h-screen">
+  <!-- Navbar un solo dominio -->
+  <header class="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3">
+      <a href="/" class="flex items-center gap-2">
+        <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-slate-900 text-sm font-bold text-amber-400">PS</div>
         <div>
-          <h1 class="font-bold text-base leading-tight">Panama Spaces</h1>
-          <p class="text-[11px] text-slate-400">Mayorista B2B · Zona Libre de Colón · Escrow Protegido</p>
+          <span class="text-base font-bold tracking-tight">Panama Spaces</span>
+          <span class="hidden sm:inline-block ml-2 rounded-full bg-amber-100 px-2 py-0.5 text-[11px] font-semibold text-amber-800">B2B Panamá</span>
         </div>
+      </a>
+      <div class="flex items-center gap-2 text-xs">
+        <a href="#catalogo" class="hidden sm:inline-block rounded-lg px-3 py-2 font-medium text-slate-600 hover:bg-slate-100">Catálogo</a>
+        <a href="#registro" class="rounded-lg border border-slate-300 px-3 py-2 font-semibold hover:bg-slate-100">Entrar / Registrarse</a>
+        <a href="/admin" class="rounded-lg bg-slate-900 px-3 py-2 font-semibold text-white hover:bg-slate-800">Admin</a>
       </div>
-
-      <nav class="flex items-center gap-2 text-xs sm:text-sm">
-        <a href="#catalogo" class="px-3 py-1.5 rounded-lg hover:bg-slate-800 transition">Catálogo</a>
-        <a href="/spaces.html" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 transition">
-          Operación / Admin
-        </a>
-      </nav>
     </div>
   </header>
 
-  <!-- Hero comercial -->
-  <section class="bg-gradient-to-br from-slate-900 via-slate-800 to-slate-950 text-white">
-    <div class="max-w-7xl mx-auto px-4 py-10 sm:py-14 grid lg:grid-cols-3 gap-8 items-center">
-      <div class="lg:col-span-2 space-y-4">
-        <span class="inline-block text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30">
-          Comercio B2B Verificado · Panamá
+  <!-- Hero -->
+  <section class="bg-slate-900 text-white">
+    <div class="mx-auto max-w-7xl px-4 py-12 sm:py-16 grid gap-8 md:grid-cols-2 items-center">
+      <div>
+        <span class="inline-block rounded-full bg-amber-500/20 px-3 py-1 text-xs font-semibold text-amber-300 mb-3">
+          Zona Libre de Colón · Panamá Pacífico · Ciudad de Panamá
         </span>
-        <h2 class="text-2xl sm:text-4xl font-extrabold leading-tight">
-          Compra por lote, espacio de bodega, camión o contenedor con pago Escrow protegido
-        </h2>
-        <p class="text-slate-300 text-sm sm:text-base max-w-2xl">
-          Conecta directo con proveedores verificados en Panamá. Negocia precios en línea, sigue cada hito desde depósito hasta entrega final y opera con total respaldo.
+        <h1 class="text-3xl sm:text-4xl font-bold leading-tight">
+          Compra y reserva espacios, lotes y carga verificada en Panamá
+        </h1>
+        <p class="mt-3 text-sm text-slate-300">
+          Plataforma mayorista B2B con retención de pago (Escrow), control de calidad en depósito y seguimiento paso a paso. Todo bajo un mismo dominio.
         </p>
-        <div class="flex flex-wrap gap-3 pt-1">
-          <a href="#catalogo" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm transition">
-            Explorar lotes y espacios
-          </a>
-          <a href="/spaces.html" class="px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-sm border border-white/15 transition">
-            Publicar o gestionar operación
-          </a>
+        <div class="mt-6 flex flex-wrap gap-3 text-sm">
+          <a href="#catalogo" class="rounded-xl bg-amber-500 px-5 py-2.5 font-semibold text-slate-950 hover:bg-amber-400">Explorar lotes y espacios</a>
+          <a href="#registro" class="rounded-xl border border-slate-600 px-5 py-2.5 font-semibold text-white hover:bg-slate-800">Crear cuenta gratis</a>
         </div>
       </div>
-
-      <div class="bg-white/5 border border-white/10 rounded-2xl p-5 space-y-3 text-sm">
+      <div class="rounded-2xl border border-slate-700 bg-slate-800/70 p-5 text-xs space-y-3">
+        <div class="font-semibold text-amber-300 text-sm">Cómo funciona Panama Spaces</div>
         <div class="flex items-start gap-3">
-          <div class="w-7 h-7 rounded-lg bg-emerald-500/20 text-emerald-300 flex items-center justify-center font-bold">1</div>
-          <div>
-            <p class="font-semibold">Proveedores y logos verificados</p>
-            <p class="text-xs text-slate-400">KYC Panamá y política anti-fuga para transacciones seguras.</p>
-          </div>
+          <span class="rounded-lg bg-slate-700 px-2 py-1 font-bold">1</span>
+          <div><strong>Elige tu rol:</strong> regístrate como <em>Comprador</em> para ordenar lotes o como <em>Tienda / Proveedor</em> para publicar (logos limpios, sin números de contacto).</div>
         </div>
         <div class="flex items-start gap-3">
-          <div class="w-7 h-7 rounded-lg bg-amber-500/20 text-amber-300 flex items-center justify-center font-bold">2</div>
-          <div>
-            <p class="font-semibold">Negociación directa por volumen</p>
-            <p class="text-xs text-slate-400">Envía contraofertas por espacio, lote, camión o barco.</p>
-          </div>
+          <span class="rounded-lg bg-slate-700 px-2 py-1 font-bold">2</span>
+          <div><strong>Negociación directa y Escrow:</strong> tu pago queda retenido y protegido hasta confirmar la entrega.</div>
         </div>
         <div class="flex items-start gap-3">
-          <div class="w-7 h-7 rounded-lg bg-sky-500/20 text-sky-300 flex items-center justify-center font-bold">3</div>
-          <div>
-            <p class="font-semibold">Tracking estilo 1688 + Escrow</p>
-            <p class="text-xs text-slate-400">Tu dinero se libera cuando confirmas la entrega.</p>
-          </div>
+          <span class="rounded-lg bg-slate-700 px-2 py-1 font-bold">3</span>
+          <div><strong>Trazabilidad en depósito:</strong> recepción, control de calidad, reporte de salida verificado y alerta de llegada.</div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Filtros y Catálogo -->
-  <main id="catalogo" class="max-w-7xl w-full mx-auto px-4 py-8 flex-1 space-y-6">
-    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+  <!-- Catalogo publico -->
+  <section id="catalogo" class="mx-auto max-w-7xl px-4 py-10">
+    <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
       <div>
-        <h3 class="text-xl font-bold text-slate-900">Catálogo de espacios y cargas disponibles</h3>
-        <p class="text-xs text-slate-500">Filtra por modalidad de compra y abre negociación o pedido directo.</p>
+        <h2 class="text-xl font-bold">Lotes, bodegas y espacios disponibles</h2>
+        <p class="text-xs text-slate-500">Proveedores verificados en Panamá · Compra por unidad, lote, camión o contenedor</p>
       </div>
-      <div class="flex flex-wrap gap-2">
-        <button data-filter="all" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white">Todos</button>
-        <button data-filter="lot" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 hover:bg-slate-100">Por Lote</button>
-        <button data-filter="small_space" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 hover:bg-slate-100">Espacio Pequeño</button>
-        <button data-filter="large_space" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 hover:bg-slate-100">Espacio Grande</button>
-        <button data-filter="truck" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 hover:bg-slate-100">Camión</button>
-        <button data-filter="ship" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 hover:bg-slate-100">Barco / Contenedor</button>
+      <div class="flex gap-2 text-xs">
+        <select id="filter-mode" class="rounded-lg border border-slate-300 bg-white px-3 py-2">
+          <option value="">Todas las modalidades</option>
+          <option value="small_space">Espacio pequeño</option>
+          <option value="large_space">Espacio grande</option>
+          <option value="lot">Por lote</option>
+          <option value="truck">Camión completo</option>
+          <option value="ship">Barco / Contenedor</option>
+        </select>
+        <button id="btn-reload" class="rounded-lg border border-slate-300 bg-white px-3 py-2 font-medium hover:bg-slate-100">Actualizar</button>
       </div>
     </div>
 
-    <div id="catalog-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-      <div class="col-span-full bg-white border border-slate-200 rounded-2xl p-8 text-center text-sm text-slate-500">
+    <div id="catalog-grid" class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <div class="col-span-full rounded-xl border border-slate-200 bg-white p-6 text-center text-sm text-slate-500">
         Cargando catálogo de Panama Spaces...
       </div>
     </div>
-  </main>
+  </section>
 
-  <footer class="bg-white border-t border-slate-200 mt-10">
-    <div class="max-w-7xl mx-auto px-4 py-5 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
-      <span>© 2026 Panama Spaces · Plataforma B2B &amp; Logística Panamá</span>
-      <span>Operación protegida con Escrow y control de depósito</span>
+  <!-- Registro / Login unico con eleccion de rol -->
+  <section id="registro" class="mx-auto max-w-4xl px-4 pb-16">
+    <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+      <h2 class="text-lg font-bold">Acceso único Panama Spaces</h2>
+      <p class="text-xs text-slate-500 mb-4">Un solo dominio para todo: elige si entras como <strong>Comprador</strong> o como <strong>Tienda / Proveedor</strong>.</p>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+        <div class="rounded-xl border border-slate-200 p-4">
+          <div class="font-bold text-sm mb-1">Soy Comprador</div>
+          <p class="text-slate-500 mb-3">Quiero comprar por lote, negociar precios, usar Escrow protegido y rastrear mi carga desde depósito.</p>
+          <button onclick="alert('Registro de Comprador conectado en Fase 1 (Google OAuth + JWT).')" class="w-full rounded-lg bg-amber-500 py-2 font-semibold text-slate-950 hover:bg-amber-400">Entrar / Registrarme como Comprador</button>
+        </div>
+        <div class="rounded-xl border border-slate-200 p-4">
+          <div class="font-bold text-sm mb-1">Soy Tienda / Proveedor</div>
+          <p class="text-slate-500 mb-3">Quiero publicar mis espacios o lotes. Logo limpio obligatorio (sin teléfonos ni datos de contacto visibles).</p>
+          <button onclick="alert('Registro de Tienda / Proveedor conectado en Fase 1 (Google OAuth + KYC + Filtro de logo limpio).')" class="w-full rounded-lg bg-slate-900 py-2 font-semibold text-white hover:bg-slate-800">Entrar / Registrarme como Tienda</button>
+        </div>
+      </div>
     </div>
+  </section>
+
+  <footer class="border-t border-slate-200 bg-white py-5 text-center text-xs text-slate-500">
+    Panama Spaces · Marketplace Mayorista B2B y Logística en Panamá
   </footer>
 
   <script>
-    let allProducts = [];
-
-    function escapeHtml(str) {
-      return String(str ?? "").replace(/[&<>"']/g, s => ({
-        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-      })[s]);
-    }
-
-    function renderProducts(filter = "all") {
-      const grid = document.getElementById("catalog-grid");
-      const items = filter === "all"
-        ? allProducts
-        : allProducts.filter(p => (p.modality || p.sale_mode || "").toLowerCase() === filter);
-
-      if (!items.length) {
-        grid.innerHTML = `
-          <div class="col-span-full bg-white border border-slate-200 rounded-2xl p-10 text-center space-y-2">
-            <p class="font-semibold text-slate-800">Aún no hay publicaciones en esta modalidad</p>
-            <p class="text-xs text-slate-500">Puedes crear el primer espacio o lote desde el panel de operación.</p>
-            <a href="/spaces.html" class="inline-block mt-2 px-4 py-2 rounded-lg bg-slate-900 text-white text-xs font-semibold">
-              Ir a publicar
-            </a>
-          </div>
-        `;
-        return;
-      }
-
-      grid.innerHTML = items.map(p => {
-        const title = escapeHtml(p.title || p.name || "Espacio / Lote en Panamá");
-        const price = Number(p.base_price ?? p.price ?? 0).toFixed(2);
-        const stock = p.stock ?? p.available_slots ?? 0;
-        const modality = escapeHtml(p.modality || p.sale_mode || "general");
-        const pid = escapeHtml(p.id || p._id || "");
-        return `
-          <article class="bg-white border border-slate-200 rounded-2xl p-5 flex flex-col justify-between shadow-sm hover:shadow-md transition">
-            <div class="space-y-3">
-              <div class="flex items-center justify-between gap-2">
-                <span class="text-[11px] font-semibold uppercase px-2.5 py-1 rounded-full bg-amber-100 text-amber-800">
-                  ${modality}
-                </span>
-                <span class="text-[11px] font-medium text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">
-                  Escrow activo
-                </span>
-              </div>
-              <h4 class="font-bold text-slate-900 text-base leading-snug">${title}</h4>
-              <div class="flex items-baseline justify-between border-t border-slate-100 pt-3">
-                <div>
-                  <span class="text-xs text-slate-500 block">Precio base USD</span>
-                  <span class="text-xl font-extrabold text-slate-900">$${price}</span>
-                </div>
-                <div class="text-right">
-                  <span class="text-xs text-slate-500 block">Cupos / Stock</span>
-                  <span class="text-sm font-bold text-slate-700">${stock}</span>
-                </div>
-              </div>
-            </div>
-            <div class="mt-4 pt-3 border-t border-slate-100 flex gap-2">
-              <a href="/spaces.html?product=${encodeURIComponent(pid)}" class="flex-1 text-center px-3 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs transition">
-                Negociar / Ordenar
-              </a>
-            </div>
-          </article>
-        `;
-      }).join("");
-    }
+    const API = "/api/v1/marketplace";
+    const grid = document.getElementById("catalog-grid");
+    const filterMode = document.getElementById("filter-mode");
 
     async function loadCatalog() {
-      const endpoints = [
-        "/api/v1/marketplace/products",
-        "/api/v1/products",
-        "/marketplace/products"
-      ];
-      for (const url of endpoints) {
-        try {
-          const res = await fetch(url);
-          if (!res.ok) continue;
-          const data = await res.json();
-          allProducts = Array.isArray(data) ? data : (data.items || data.products || data.data || []);
-          renderProducts("all");
+      grid.innerHTML = '<div class="col-span-full rounded-xl border border-slate-200 bg-white p-6 text-center text-sm text-slate-500">Cargando catálogo...</div>';
+      try {
+        const res = await fetch(`${API}/products?tenant_id=665000000000000000000001`);
+        if (!res.ok) throw new Error("Sin respuesta del API");
+        const items = await res.json();
+        const mode = filterMode.value;
+        const filtered = mode ? items.filter(x => (x.allowed_modes || []).includes(mode) || x.purchase_mode === mode) : items;
+
+        if (!filtered.length) {
+          grid.innerHTML = '<div class="col-span-full rounded-xl border border-dashed border-slate-300 bg-white p-8 text-center text-sm text-slate-500">Aún no hay lotes publicados en esta categoría. Entra como <strong>Admin</strong> o <strong>Tienda</strong> para publicar el primero.</div>';
           return;
-        } catch (e) {}
+        }
+
+        grid.innerHTML = filtered.map(p => `
+          <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="rounded-full bg-slate-100 px-2.5 py-0.5 text-[11px] font-semibold text-slate-700">Verificado Panamá</span>
+                <span class="text-xs font-bold text-emerald-700">$${p.base_price || "0.00"} USD</span>
+              </div>
+              <h3 class="font-bold text-sm text-slate-900">${p.title || "Espacio / Lote"}</h3>
+              <p class="mt-1 text-xs text-slate-500 line-clamp-2">${p.description || "Disponible para negociación directa y despacho con control de calidad en depósito."}</p>
+            </div>
+            <div class="mt-4 flex gap-2 text-xs">
+              <a href="/admin" class="flex-1 text-center rounded-lg bg-slate-900 py-2 font-semibold text-white hover:bg-slate-800">Negociar / Ordenar</a>
+            </div>
+          </div>
+        `).join("");
+      } catch (e) {
+        grid.innerHTML = '<div class="col-span-full rounded-xl border border-amber-200 bg-amber-50 p-6 text-center text-xs text-amber-900">Catálogo en espera de conexión con MongoDB. Verifica en Railway que los datos estén inicializados o publica un espacio desde <strong>/admin</strong>.</div>';
       }
-      renderProducts("all");
     }
 
-    document.querySelectorAll(".filter-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".filter-btn").forEach(b => {
-          b.className = "filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 hover:bg-slate-100";
-        });
-        btn.className = "filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white";
-        renderProducts(btn.dataset.filter);
-      });
-    });
-
+    filterMode.addEventListener("change", loadCatalog);
+    document.getElementById("btn-reload").addEventListener("click", loadCatalog);
     loadCatalog();
   </script>
 </body>
