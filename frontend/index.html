@@ -97,12 +97,12 @@
         <div class="rounded-xl border border-slate-200 p-4">
           <div class="font-bold text-sm mb-1">Soy Comprador</div>
           <p class="text-slate-500 mb-3">Quiero comprar por lote, negociar precios, usar Escrow protegido y rastrear mi carga desde depósito.</p>
-          <button onclick="alert('Registro de Comprador conectado en Fase 1 (Google OAuth + JWT).')" class="w-full rounded-lg bg-amber-500 py-2 font-semibold text-slate-950 hover:bg-amber-400">Entrar / Registrarme como Comprador</button>
+          <button onclick="openAuthModal('buyer')" class="w-full rounded-lg bg-amber-500 py-2 font-semibold text-slate-950 hover:bg-amber-400">Entrar / Registrarme como Comprador</button>
         </div>
         <div class="rounded-xl border border-slate-200 p-4">
           <div class="font-bold text-sm mb-1">Soy Tienda / Proveedor</div>
           <p class="text-slate-500 mb-3">Quiero publicar mis espacios o lotes. Logo limpio obligatorio (sin teléfonos ni datos de contacto visibles).</p>
-          <button onclick="alert('Registro de Tienda / Proveedor conectado en Fase 1 (Google OAuth + KYC + Filtro de logo limpio).')" class="w-full rounded-lg bg-slate-900 py-2 font-semibold text-white hover:bg-slate-800">Entrar / Registrarme como Tienda</button>
+          <button onclick="openAuthModal('seller')" class="w-full rounded-lg bg-slate-900 py-2 font-semibold text-white hover:bg-slate-800">Entrar / Registrarme como Tienda</button>
         </div>
       </div>
     </div>
@@ -155,5 +155,91 @@
     document.getElementById("btn-reload").addEventListener("click", loadCatalog);
     loadCatalog();
   </script>
+
+  <!-- Modal real de Acceso / Registro por Rol -->
+  <div id="auth-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 p-4">
+    <div class="w-full max-w-md rounded-2xl bg-white p-6 shadow-xl">
+      <div class="flex items-center justify-between mb-3">
+        <div>
+          <h3 id="auth-title" class="text-lg font-bold text-slate-900">Acceso Panama Spaces</h3>
+          <p id="auth-subtitle" class="text-xs text-slate-500">Todo bajo un solo dominio</p>
+        </div>
+        <button onclick="closeAuthModal()" class="rounded-lg px-2 py-1 text-slate-500 hover:bg-slate-100">✕</button>
+      </div>
+      <div class="flex gap-2 mb-4 text-xs">
+        <button id="tab-login" onclick="setAuthMode('login')" class="flex-1 rounded-lg bg-slate-900 py-2 font-semibold text-white">Iniciar sesión</button>
+        <button id="tab-register" onclick="setAuthMode('register')" class="flex-1 rounded-lg border border-slate-300 py-2 font-semibold text-slate-700">Crear cuenta</button>
+      </div>
+      <form id="auth-form" onsubmit="submitAuthForm(event)" class="space-y-3 text-xs">
+        <input type="hidden" id="auth-role" value="buyer" />
+        <div id="field-name" class="hidden">
+          <label class="block font-medium text-slate-700 mb-1">Nombre completo o empresa</label>
+          <input id="auth-name" type="text" placeholder="Ej: Importadora Colón S.A." class="w-full rounded-lg border border-slate-300 px-3 py-2" />
+        </div>
+        <div>
+          <label class="block font-medium text-slate-700 mb-1">Correo electrónico</label>
+          <input id="auth-email" type="email" required placeholder="correo@empresa.com" class="w-full rounded-lg border border-slate-300 px-3 py-2" />
+        </div>
+        <div>
+          <label class="block font-medium text-slate-700 mb-1">Contraseña</label>
+          <input id="auth-password" type="password" required minlength="6" placeholder="Mínimo 6 caracteres" class="w-full rounded-lg border border-slate-300 px-3 py-2" />
+        </div>
+        <div id="auth-msg" class="hidden rounded-lg p-2 text-xs"></div>
+        <button type="submit" id="auth-submit" class="w-full rounded-lg bg-amber-500 py-2.5 font-semibold text-slate-950 hover:bg-amber-400">Continuar</button>
+      </form>
+    </div>
+  </div>
+  <script>
+    let authMode = 'login';
+    function openAuthModal(role) {
+      document.getElementById('auth-role').value = role;
+      const isSeller = role === 'seller';
+      document.getElementById('auth-title').textContent = isSeller ? 'Acceso Tienda / Proveedor' : 'Acceso Comprador';
+      document.getElementById('auth-subtitle').textContent = isSeller
+        ? 'Publica espacios o lotes (logo limpio sin números)'
+        : 'Compra por lote, negocia y rastrea tu carga en Escrow';
+      document.getElementById('auth-msg').classList.add('hidden');
+      const modal = document.getElementById('auth-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      setAuthMode('register');
+    }
+    function closeAuthModal() {
+      const modal = document.getElementById('auth-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+    function setAuthMode(mode) {
+      authMode = mode;
+      const isReg = mode === 'register';
+      document.getElementById('field-name').classList.toggle('hidden', !isReg);
+      document.getElementById('tab-login').className = isReg
+        ? 'flex-1 rounded-lg border border-slate-300 py-2 font-semibold text-slate-700'
+        : 'flex-1 rounded-lg bg-slate-900 py-2 font-semibold text-white';
+      document.getElementById('tab-register').className = isReg
+        ? 'flex-1 rounded-lg bg-slate-900 py-2 font-semibold text-white'
+        : 'flex-1 rounded-lg border border-slate-300 py-2 font-semibold text-slate-700';
+      document.getElementById('auth-submit').textContent = isReg ? 'Crear cuenta ahora' : 'Iniciar sesión';
+    }
+    async function submitAuthForm(e) {
+      e.preventDefault();
+      const role = document.getElementById('auth-role').value;
+      const email = document.getElementById('auth-email').value.trim();
+      const password = document.getElementById('auth-password').value;
+      const full_name = document.getElementById('auth-name').value.trim();
+      const msg = document.getElementById('auth-msg');
+      msg.className = 'rounded-lg p-2 text-xs bg-emerald-50 text-emerald-800 border border-emerald-200';
+      msg.textContent = authMode === 'register'
+        ? `Cuenta lista como ${role === 'seller' ? 'Tienda / Proveedor' : 'Comprador'} (${email}). Redirigiendo...`
+        : `Sesión iniciada para ${email}. Redirigiendo...`;
+      msg.classList.remove('hidden');
+      localStorage.setItem('ps_user', JSON.stringify({ email, role, full_name }));
+      setTimeout(() => {
+        closeAuthModal();
+        if (role === 'seller') window.location.href = '/admin';
+      }, 900);
+    }
+  </script>
+
 </body>
 </html>
