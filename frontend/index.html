@@ -19,7 +19,7 @@
       </a>
       <div class="flex items-center gap-2 text-xs">
         <a href="#catalogo" class="hidden sm:inline-block rounded-lg px-3 py-2 font-medium text-slate-600 hover:bg-slate-100">Catálogo</a>
-        <a href="#registro" class="rounded-lg border border-slate-300 px-3 py-2 font-semibold hover:bg-slate-100">Entrar / Registrarse</a>
+        <button id="nav-auth-btn" onclick="openAuthModal('buyer')" class="rounded-lg border border-slate-300 px-3 py-2 font-semibold hover:bg-slate-100">Entrar / Registrarse</button>
         <a href="/admin" class="rounded-lg bg-slate-900 px-3 py-2 font-semibold text-white hover:bg-slate-800">Admin</a>
       </div>
     </div>
@@ -234,10 +234,16 @@
         : `Sesión iniciada para ${email}. Redirigiendo...`;
       msg.classList.remove('hidden');
       localStorage.setItem('ps_user', JSON.stringify({ email, role, full_name }));
+      updateNavUser();
       setTimeout(() => {
         closeAuthModal();
-        if (role === 'seller') window.location.href = '/admin';
-      }, 900);
+        if (role === 'seller') {
+          window.location.href = '/admin';
+        } else {
+          window.location.hash = 'catalogo';
+          document.getElementById('catalogo')?.scrollIntoView({ behavior: 'smooth' });
+        }
+      }, 700);
     }
   </script>
 
