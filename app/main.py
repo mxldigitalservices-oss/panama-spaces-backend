@@ -181,3 +181,10 @@ async def health_redis(redis: Redis = Depends(get_redis)):
     except Exception:
         raise HTTPException(status_code=503, detail="Redis no responde")
     return {"status": "ok", "redis": "connected"}
+
+
+from fastapi.responses import FileResponse
+
+@app.get("/")
+async def root_spaces():
+    return FileResponse("frontend/spaces.html")
