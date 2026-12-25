@@ -1,234 +1,212 @@
 <!DOCTYPE html>
-<html lang="es" class="h-full">
+<html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <script src="/static/session.js"></script>
-  <title>Iniciar sesión</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panama Spaces · Marketplace B2B Mayorista &amp; Logística</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: { extend: { fontFamily: { sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'] } } }
-    }
-  </script>
-  <style>
-    body { font-family: 'Inter', ui-sans-serif, system-ui, sans-serif; }
-    .bg-orb { filter: blur(80px); }
-    @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
-    .fade-up { animation: fadeUp .6s ease-out both; }
-    @keyframes shake { 0%,100% { transform: translateX(0); } 20%,60% { transform: translateX(-6px); } 40%,80% { transform: translateX(6px); } }
-    .shake { animation: shake .4s ease-in-out; }
-  </style>
 </head>
-<body class="h-full bg-slate-50 antialiased text-slate-900">
+<body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col">
 
-  <div class="relative min-h-screen flex items-center justify-center px-4 py-12 overflow-hidden">
-
-    <!-- Fondo decorativo -->
-    <div class="bg-orb pointer-events-none absolute -top-32 -left-32 h-96 w-96 rounded-full bg-indigo-200/60"></div>
-    <div class="bg-orb pointer-events-none absolute -bottom-32 -right-32 h-96 w-96 rounded-full bg-violet-200/50"></div>
-
-    <main class="relative w-full max-w-md fade-up">
-
-      <!-- Logo -->
-      <div class="flex flex-col items-center mb-8">
-        <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-indigo-600 shadow-lg shadow-indigo-600/30">
-          <svg class="h-7 w-7 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12l8.954-8.955a1.126 1.126 0 011.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25" />
-          </svg>
+  <!-- Barra superior -->
+  <header class="bg-slate-950 text-white sticky top-0 z-30 shadow-md">
+    <div class="max-w-7xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-lg bg-amber-500 text-slate-950 font-black flex items-center justify-center text-sm">
+          PS
         </div>
-        <h1 class="mt-5 text-2xl font-bold tracking-tight text-slate-900">Bienvenido de nuevo</h1>
-        <p class="mt-1.5 text-sm text-slate-500">Accede a tu panel de gestión inmobiliaria</p>
+        <div>
+          <h1 class="font-bold text-base leading-tight">Panama Spaces</h1>
+          <p class="text-[11px] text-slate-400">Mayorista B2B · Zona Libre de Colón · Escrow Protegido</p>
+        </div>
       </div>
 
-      <!-- Tarjeta -->
-      <div class="rounded-2xl border border-slate-100 bg-white p-8 shadow-sm transition-shadow duration-300 hover:shadow-lg sm:p-10">
+      <nav class="flex items-center gap-2 text-xs sm:text-sm">
+        <a href="#catalogo" class="px-3 py-1.5 rounded-lg hover:bg-slate-800 transition">Catálogo</a>
+        <a href="/spaces.html" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 transition">
+          Operación / Admin
+        </a>
+      </nav>
+    </div>
+  </header>
 
-        <!-- Alerta de error -->
-        <div id="error-box" role="alert" class="hidden mb-6 flex items-start gap-3 rounded-xl bg-rose-50 px-4 py-3 text-sm text-rose-700">
-          <svg class="mt-0.5 h-4 w-4 flex-none" fill="currentColor" viewBox="0 0 20 20">
-            <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-8-5a.75.75 0 01.75.75v4.5a.75.75 0 01-1.5 0v-4.5A.75.75 0 0110 5zm0 10a1 1 0 100-2 1 1 0 000 2z" clip-rule="evenodd" />
-          </svg>
-          <span id="error-text"></span>
+  <!-- Hero comercial -->
+  <section class="bg-gradient-to-br from-slate-900 via-slate-800 to-slate-950 text-white">
+    <div class="max-w-7xl mx-auto px-4 py-10 sm:py-14 grid lg:grid-cols-3 gap-8 items-center">
+      <div class="lg:col-span-2 space-y-4">
+        <span class="inline-block text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30">
+          Comercio B2B Verificado · Panamá
+        </span>
+        <h2 class="text-2xl sm:text-4xl font-extrabold leading-tight">
+          Compra por lote, espacio de bodega, camión o contenedor con pago Escrow protegido
+        </h2>
+        <p class="text-slate-300 text-sm sm:text-base max-w-2xl">
+          Conecta directo con proveedores verificados en Panamá. Negocia precios en línea, sigue cada hito desde depósito hasta entrega final y opera con total respaldo.
+        </p>
+        <div class="flex flex-wrap gap-3 pt-1">
+          <a href="#catalogo" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm transition">
+            Explorar lotes y espacios
+          </a>
+          <a href="/spaces.html" class="px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-sm border border-white/15 transition">
+            Publicar o gestionar operación
+          </a>
         </div>
-
-        <form id="login-form" class="space-y-6" novalidate>
-
-          <div>
-            <label for="email" class="block text-sm font-medium text-slate-700 mb-2">Correo electrónico</label>
-            <input id="email" name="email" type="email" autocomplete="email" required placeholder="tu@empresa.com"
-              class="block w-full rounded-xl border-0 bg-slate-50 px-4 py-3.5 text-sm text-slate-900 placeholder-slate-400 outline-none ring-1 ring-transparent transition focus:bg-white focus:ring-2 focus:ring-indigo-500">
-          </div>
-
-          <div>
-            <div class="flex items-center justify-between mb-2">
-              <label for="password" class="block text-sm font-medium text-slate-700">Contraseña</label>
-              <a href="#" class="text-xs font-medium text-indigo-600 transition hover:text-indigo-700">¿Olvidaste tu contraseña?</a>
-            </div>
-            <div class="relative">
-              <input id="password" name="password" type="password" autocomplete="current-password" required placeholder="••••••••"
-                class="block w-full rounded-xl border-0 bg-slate-50 px-4 py-3.5 pr-12 text-sm text-slate-900 placeholder-slate-400 outline-none ring-1 ring-transparent transition focus:bg-white focus:ring-2 focus:ring-indigo-500">
-              <button type="button" id="toggle-password" aria-label="Mostrar u ocultar contraseña"
-                class="absolute inset-y-0 right-0 flex items-center px-4 text-slate-400 transition hover:text-slate-600">
-                <svg id="eye-icon" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z" />
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                </svg>
-              </button>
-            </div>
-          </div>
-
-          <div id="agency-field" class="hidden">
-            <label for="agency" class="block text-sm font-medium text-slate-700 mb-2">Código de tu agencia</label>
-            <input id="agency" name="agency" type="text" autocomplete="organization" placeholder="mi-agencia"
-              class="block w-full rounded-xl border-0 bg-slate-50 px-4 py-3.5 text-sm text-slate-900 placeholder-slate-400 outline-none ring-1 ring-transparent transition focus:bg-white focus:ring-2 focus:ring-indigo-500">
-            <p class="mt-1.5 text-xs text-slate-500">Tu correo existe en más de una agencia; indica el código para continuar.</p>
-          </div>
-
-          <button id="submit-btn" type="submit"
-            class="flex w-full items-center justify-center gap-2 rounded-xl bg-indigo-600 px-4 py-3.5 text-sm font-semibold text-white shadow-sm transition duration-200 hover:bg-indigo-700 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-70">
-            <svg id="spinner" class="hidden h-4 w-4 animate-spin" fill="none" viewBox="0 0 24 24">
-              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-              <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
-            </svg>
-            <span id="btn-text">Iniciar sesión</span>
-          </button>
-        </form>
       </div>
 
-      <p class="mt-8 text-center text-xs text-slate-400">Plataforma de gestión inmobiliaria · República Dominicana</p>
-    </main>
-  </div>
+      <div class="bg-white/5 border border-white/10 rounded-2xl p-5 space-y-3 text-sm">
+        <div class="flex items-start gap-3">
+          <div class="w-7 h-7 rounded-lg bg-emerald-500/20 text-emerald-300 flex items-center justify-center font-bold">1</div>
+          <div>
+            <p class="font-semibold">Proveedores y logos verificados</p>
+            <p class="text-xs text-slate-400">KYC Panamá y política anti-fuga para transacciones seguras.</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-3">
+          <div class="w-7 h-7 rounded-lg bg-amber-500/20 text-amber-300 flex items-center justify-center font-bold">2</div>
+          <div>
+            <p class="font-semibold">Negociación directa por volumen</p>
+            <p class="text-xs text-slate-400">Envía contraofertas por espacio, lote, camión o barco.</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-3">
+          <div class="w-7 h-7 rounded-lg bg-sky-500/20 text-sky-300 flex items-center justify-center font-bold">3</div>
+          <div>
+            <p class="font-semibold">Tracking estilo 1688 + Escrow</p>
+            <p class="text-xs text-slate-400">Tu dinero se libera cuando confirmas la entrega.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-  <script type="module">
-    const TENANT_LOGIN = '/api/v1/auth/login';
-    const SUPERADMIN_LOGIN = '/api/v1/auth/superadmin/login';
+  <!-- Filtros y Catálogo -->
+  <main id="catalogo" class="max-w-7xl w-full mx-auto px-4 py-8 flex-1 space-y-6">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div>
+        <h3 class="text-xl font-bold text-slate-900">Catálogo de espacios y cargas disponibles</h3>
+        <p class="text-xs text-slate-500">Filtra por modalidad de compra y abre negociación o pedido directo.</p>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <button data-filter="all" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white">Todos</button>
+        <button data-filter="lot" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 hover:bg-slate-100">Por Lote</button>
+        <button data-filter="small_space" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 hover:bg-slate-100">Espacio Pequeño</button>
+        <button data-filter="large_space" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 hover:bg-slate-100">Espacio Grande</button>
+        <button data-filter="truck" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 hover:bg-slate-100">Camión</button>
+        <button data-filter="ship" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 hover:bg-slate-100">Barco / Contenedor</button>
+      </div>
+    </div>
 
-    const $ = (id) => document.getElementById(id);
-    const form = $('login-form');
-    const emailInput = $('email');
-    const passwordInput = $('password');
-    const agencyInput = $('agency');
-    const submitBtn = $('submit-btn');
-    const btnText = $('btn-text');
-    const spinner = $('spinner');
-    const errorBox = $('error-box');
-    const errorText = $('error-text');
-    const card = form.closest('div.rounded-2xl');
+    <div id="catalog-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+      <div class="col-span-full bg-white border border-slate-200 rounded-2xl p-8 text-center text-sm text-slate-500">
+        Cargando catálogo de Panama Spaces...
+      </div>
+    </div>
+  </main>
 
-    const setLoading = (loading) => {
-      submitBtn.disabled = loading;
-      spinner.classList.toggle('hidden', !loading);
-      btnText.textContent = loading ? 'Ingresando...' : 'Iniciar sesión';
-    };
+  <footer class="bg-white border-t border-slate-200 mt-10">
+    <div class="max-w-7xl mx-auto px-4 py-5 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+      <span>© 2026 Panama Spaces · Plataforma B2B &amp; Logística Panamá</span>
+      <span>Operación protegida con Escrow y control de depósito</span>
+    </div>
+  </footer>
 
-    const showError = (message) => {
-      errorText.textContent = message;
-      errorBox.classList.remove('hidden');
-      errorBox.classList.add('flex');
-      card.classList.remove('shake');
-      void card.offsetWidth;
-      card.classList.add('shake');
-    };
+  <script>
+    let allProducts = [];
 
-    const hideError = () => {
-      errorBox.classList.add('hidden');
-      errorBox.classList.remove('flex');
-    };
-
-    const extractMessage = (data, fallback) => {
-      if (!data) return fallback;
-      if (typeof data.detail === 'string') return data.detail;
-      if (Array.isArray(data.detail) && data.detail[0]?.msg) return data.detail[0].msg;
-      if (data.detail?.message) return data.detail.message;
-      if (data.message) return data.message;
-      return fallback;
-    };
-
-    // Mostrar / ocultar contraseña
-    $('toggle-password').addEventListener('click', () => {
-      passwordInput.type = passwordInput.type === 'password' ? 'text' : 'password';
-    });
-
-    // Sesión previa: solo se reutiliza si el token es válido (así no hay bucles con el dashboard/admin)
-    if (Session.valid()) {
-      window.location.replace(Session.home(Session.audience()));
-    } else {
-      Session.clear();
+    function escapeHtml(str) {
+      return String(str ?? "").replace(/[&<>"']/g, s => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      })[s]);
     }
 
-    const post = async (url, body) => {
-      const response = await fetch(url, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify(body)
-      });
-      let data = null;
-      try { data = await response.json(); } catch (_) { /* respuesta sin JSON */ }
-      return { response, data };
-    };
+    function renderProducts(filter = "all") {
+      const grid = document.getElementById("catalog-grid");
+      const items = filter === "all"
+        ? allProducts
+        : allProducts.filter(p => (p.modality || p.sale_mode || "").toLowerCase() === filter);
 
-    form.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      hideError();
-
-      const email = emailInput.value.trim();
-      const password = passwordInput.value;
-      const agency = agencyInput.value.trim().toLowerCase();
-
-      if (!email || !password) {
-        showError('Ingresa tu correo y contraseña.');
+      if (!items.length) {
+        grid.innerHTML = `
+          <div class="col-span-full bg-white border border-slate-200 rounded-2xl p-10 text-center space-y-2">
+            <p class="font-semibold text-slate-800">Aún no hay publicaciones en esta modalidad</p>
+            <p class="text-xs text-slate-500">Puedes crear el primer espacio o lote desde el panel de operación.</p>
+            <a href="/spaces.html" class="inline-block mt-2 px-4 py-2 rounded-lg bg-slate-900 text-white text-xs font-semibold">
+              Ir a publicar
+            </a>
+          </div>
+        `;
         return;
       }
 
-      setLoading(true);
+      grid.innerHTML = items.map(p => {
+        const title = escapeHtml(p.title || p.name || "Espacio / Lote en Panamá");
+        const price = Number(p.base_price ?? p.price ?? 0).toFixed(2);
+        const stock = p.stock ?? p.available_slots ?? 0;
+        const modality = escapeHtml(p.modality || p.sale_mode || "general");
+        const pid = escapeHtml(p.id || p._id || "");
+        return `
+          <article class="bg-white border border-slate-200 rounded-2xl p-5 flex flex-col justify-between shadow-sm hover:shadow-md transition">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] font-semibold uppercase px-2.5 py-1 rounded-full bg-amber-100 text-amber-800">
+                  ${modality}
+                </span>
+                <span class="text-[11px] font-medium text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">
+                  Escrow activo
+                </span>
+              </div>
+              <h4 class="font-bold text-slate-900 text-base leading-snug">${title}</h4>
+              <div class="flex items-baseline justify-between border-t border-slate-100 pt-3">
+                <div>
+                  <span class="text-xs text-slate-500 block">Precio base USD</span>
+                  <span class="text-xl font-extrabold text-slate-900">$${price}</span>
+                </div>
+                <div class="text-right">
+                  <span class="text-xs text-slate-500 block">Cupos / Stock</span>
+                  <span class="text-sm font-bold text-slate-700">${stock}</span>
+                </div>
+              </div>
+            </div>
+            <div class="mt-4 pt-3 border-t border-slate-100 flex gap-2">
+              <a href="/spaces.html?product=${encodeURIComponent(pid)}" class="flex-1 text-center px-3 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs transition">
+                Negociar / Ordenar
+              </a>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
 
-      try {
-        // 1) Agente / encargado de agencia
-        let result = await post(TENANT_LOGIN, agency ? { email, password, agency } : { email, password });
-
-        // 2) Si las credenciales no son de una agencia, probar como Superadministrador
-        if (result.response.status === 401 && !agency) {
-          const sa = await post(SUPERADMIN_LOGIN, { email, password });
-          if (sa.response.ok) result = sa;
-        }
-
-        if (result.response.status === 409 && result.data?.detail?.code === 'agency_required') {
-          $('agency-field').classList.remove('hidden');
-          agencyInput.focus();
-          throw new Error(extractMessage(result.data, 'Indica el código de tu agencia.'));
-        }
-
-        if (!result.response.ok) {
-          const s = result.response.status;
-          const fallback = s === 401 || s === 403
-            ? 'Credenciales incorrectas. Verifica tus datos.'
-            : 'No se pudo iniciar sesión. Intenta de nuevo.';
-          throw new Error(extractMessage(result.data, fallback));
-        }
-
-        const data = result.data;
-        if (!data?.access_token) {
-          throw new Error('Respuesta inválida del servidor.');
-        }
-
-        // Guardar el token (misma clave para todos) y redirigir según el rol (claim "aud" del JWT)
-        Session.clear();
-        localStorage.setItem('access_token', data.access_token);
-        if (data.refresh_token) localStorage.setItem('refresh_token', data.refresh_token);
-
-        window.location.href = Session.home(Session.audience());
-      } catch (err) {
-        const isNetwork = err instanceof TypeError;
-        showError(isNetwork ? 'Error de conexión con el servidor.' : err.message);
-        setLoading(false);
+    async function loadCatalog() {
+      const endpoints = [
+        "/api/v1/marketplace/products",
+        "/api/v1/products",
+        "/marketplace/products"
+      ];
+      for (const url of endpoints) {
+        try {
+          const res = await fetch(url);
+          if (!res.ok) continue;
+          const data = await res.json();
+          allProducts = Array.isArray(data) ? data : (data.items || data.products || data.data || []);
+          renderProducts("all");
+          return;
+        } catch (e) {}
       }
+      renderProducts("all");
+    }
+
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach(b => {
+          b.className = "filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 hover:bg-slate-100";
+        });
+        btn.className = "filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white";
+        renderProducts(btn.dataset.filter);
+      });
     });
 
-    [emailInput, passwordInput, agencyInput].forEach((el) => el.addEventListener('input', hideError));
+    loadCatalog();
   </script>
 </body>
 </html>
